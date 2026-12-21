@@ -1,11 +1,16 @@
-const CACHE_NAME = 'caixa-restaurante-v3';
+const CACHE_NAME = 'caixa-restaurante-v6';
 const ASSETS = [
   './',
   './index.html',
+  './motoboys.html',
   './styles.css',
   './app.js',
+  './motoboys.js',
   './manifest.json',
-  './icon.svg'
+  './manifest-motoboys.json',
+  './logo.png',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {

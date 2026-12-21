@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#059669" />
+  <meta name="theme-color" content="#2D0A08" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Caixa Diário" />
-  <title>Caixa Diário — Controle de Vendas do Restaurante</title>
+  <meta name="apple-mobile-web-app-title" content="Sabor da Picanha" />
+  <title>O Sabor da Picanha — Caixa Diário</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
   <link rel="stylesheet" href="./styles.css" />
   <!-- Firebase SDK (Cloud Firestore em tempo real) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -20,10 +21,10 @@
   <header class="app-header">
     <div class="container header-content">
       <div class="brand">
-        <img src="./icon.svg" alt="Ícone Caixa Diário" class="brand-icon" />
+        <img src="./logo.png" alt="Logo O Sabor da Picanha" class="brand-icon" />
         <div>
-          <h1>Caixa Diário</h1>
-          <p class="subtitle">Controle de Vendas e Faturamento do Restaurante</p>
+          <h1>O Sabor da Picanha</h1>
+          <p class="subtitle">Caixa Diário • Vendas &amp; Faturamento</p>
         </div>
       </div>
 
@@ -46,9 +47,6 @@
       </button>
       <button type="button" class="tab-btn" data-tab="tab-mensal">
         📅 Mês a Mês
-      </button>
-      <button type="button" class="tab-btn" data-tab="tab-motoboys">
-        🔒 🛵 Motoboys
       </button>
       <button type="button" class="tab-btn" data-tab="tab-historico">
         📈 Histórico & Relatórios
@@ -326,114 +324,7 @@
       </div>
     </section>
 
-    <!-- ABA 3: MOTOBOYS (PRIVADA — FECHAMENTO QUINTA A QUARTA) -->
-    <section id="tab-motoboys" class="tab-panel">
-      <!-- Tela de Bloqueio por PIN -->
-      <div id="motoPinLockCard" class="card pin-lock-card hidden">
-        <div class="pin-lock-icon">🔒</div>
-        <h2>Área Privada — Motoboys</h2>
-        <p class="text-muted">Digite seu PIN para visualizar e gerenciar as diárias e pagamentos semanais.</p>
-        <form id="formDesbloquearMoto" class="pin-form" novalidate>
-          <input
-            type="password"
-            inputmode="numeric"
-            id="inputMotoPin"
-            class="input-text pin-input"
-            placeholder="Digite o PIN"
-            maxlength="8"
-            autocomplete="off"
-          />
-          <label class="checkbox-inline" style="justify-content: center;">
-            <input type="checkbox" id="chkLembrarDispositivoMoto" checked />
-            Manter desbloqueado neste aparelho
-          </label>
-          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
-            🔓 Desbloquear Aba Motoboys
-          </button>
-        </form>
-        <p class="text-muted small" style="margin-top: 10px;">
-          PIN inicial padrão: <strong>1234</strong> (você pode alterar ou desativar depois dentro da aba).
-        </p>
-      </div>
-
-      <!-- Conteúdo Desbloqueado da Aba Motoboys -->
-      <div id="motoUnlockedContent">
-        <!-- Barra Superior: Ciclo Semanal + Ações -->
-        <div class="card filter-bar">
-          <div class="moto-topbar">
-            <div class="moto-week-nav">
-              <button type="button" id="btnMotoSemanaAnt" class="btn btn-icon" title="Semana anterior">◀</button>
-              <div class="moto-week-badge" id="labelMotoSemana">Quinta → Quarta</div>
-              <button type="button" id="btnMotoSemanaProx" class="btn btn-icon" title="Próxima semana">▶</button>
-              <button type="button" id="btnMotoSemanaHoje" class="btn btn-sm btn-ghost">Semana Atual</button>
-            </div>
-
-            <div class="moto-topbar-actions no-print">
-              <button type="button" id="btnAbrirModalMotoDia" class="btn btn-primary btn-sm">
-                📝 Lançar Diárias do Dia
-              </button>
-              <button type="button" id="btnAbrirModalMotoVale" class="btn btn-purple btn-sm">
-                ➖ Lançar Vale / Desconto
-              </button>
-              <button type="button" id="btnAbrirModalNovoMoto" class="btn btn-outline btn-sm">
-                ➕ Motoboys
-              </button>
-              <button type="button" id="btnAbrirModalMotoPin" class="btn btn-outline btn-sm" title="Configurar senha PIN desta aba">
-                🔑 PIN
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Resumo para Pagamento na Quarta -->
-        <div class="moto-section-header">
-          <div>
-            <h3>Fechamento da Semana (Pagamento toda Quarta)</h3>
-            <p class="text-muted small">Clique em Pagar, Acumular para a próxima semana ou enviar recibo no WhatsApp</p>
-          </div>
-          <div class="moto-total-geral-badge" id="motoTotalGeralSemana">A Pagar: R$ 0,00</div>
-        </div>
-
-        <div id="motoCardsResumo" class="moto-cards-grid">
-          <!-- Preenchido via JS -->
-        </div>
-
-        <!-- Grade Semanal (Quinta a Quarta) -->
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3>📅 Grade Semanal (Quinta a Quarta)</h3>
-              <p class="text-muted small">Toque em qualquer valor na tabela para editar rapidamente (0 = Folga)</p>
-            </div>
-          </div>
-          <div class="table-responsive">
-            <table class="data-table moto-grid-table">
-              <thead id="theadMotoGrade"></thead>
-              <tbody id="tbodyMotoGrade"></tbody>
-              <tfoot id="tfootMotoGrade"></tfoot>
-            </table>
-          </div>
-        </div>
-
-        <!-- Vales, Adiantamentos e Descontos da Semana -->
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3>🧾 Vales, Adiantamentos e Descontos</h3>
-              <p class="text-muted small">Descontados automaticamente do total líquido da quarta-feira</p>
-            </div>
-            <button type="button" id="btnNovoValeSec" class="btn btn-sm btn-purple no-print">
-              ➖ Novo Desconto
-            </button>
-          </div>
-          <div id="listaMotoVales" class="moto-vales-list">
-            <!-- Preenchido via JS -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABA 4: HISTÓRICO & RELATÓRIOS -->
+    <!-- ABA 3: HISTÓRICO & RELATÓRIOS -->
     <section id="tab-historico" class="tab-panel">
       <div class="card filter-bar no-print">
         <div class="filters-grid">
@@ -482,8 +373,13 @@
 
       <!-- Cabeçalho exclusivo para impressão -->
       <div class="print-only print-report-header">
-        <h2>Relatório de Vendas Diárias — Restaurante</h2>
-        <p id="printPeriodoLabel"></p>
+        <div class="print-brand-row">
+          <img src="./logo.png" alt="Logo O Sabor da Picanha" class="print-logo" />
+          <div>
+            <h2>O Sabor da Picanha — Relatório de Vendas Diárias</h2>
+            <p id="printPeriodoLabel"></p>
+          </div>
+        </div>
       </div>
 
       <!-- Resumo do Período Filtrado -->
@@ -658,161 +554,6 @@
           <input type="file" id="inputFileBackup" accept=".json,application/json" class="file-input" />
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- MODAL: LANÇAR DIÁRIAS DO DIA (TODOS OS MOTOBOYS) -->
-  <div id="modalMotoDia" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalMotoDiaTitulo">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="modalMotoDiaTitulo">📝 Lançar Diárias do Dia</h3>
-        <button type="button" class="btn-close" data-close-modal="modalMotoDia" aria-label="Fechar">✕</button>
-      </div>
-      <form id="formModalMotoDia" novalidate>
-        <div class="field-group" style="margin-bottom: 14px;">
-          <label for="selectMotoDiaSemana">Dia da Semana</label>
-          <select id="selectMotoDiaSemana" class="select-input"></select>
-        </div>
-        <div id="inputsMotoDiaContainer" class="moto-dia-inputs"></div>
-        <div class="modal-footer">
-          <span class="text-muted small">Deixe 0 ou vazio para Folga</span>
-          <div class="modal-footer-right">
-            <button type="button" class="btn btn-ghost" data-close-modal="modalMotoDia">Cancelar</button>
-            <button type="submit" class="btn btn-primary">✅ Salvar Diárias do Dia</button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: LANÇAR VALE / DESCONTO -->
-  <div id="modalMotoVale" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalMotoValeTitulo">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="modalMotoValeTitulo">➖ Lançar Vale / Desconto</h3>
-        <button type="button" class="btn-close" data-close-modal="modalMotoVale" aria-label="Fechar">✕</button>
-      </div>
-      <form id="formModalMotoVale" novalidate>
-        <div class="inputs-grid">
-          <div class="field-group">
-            <label for="motoValeSelect">Motoboy</label>
-            <select id="motoValeSelect" class="select-input" required></select>
-          </div>
-          <div class="field-group">
-            <label for="motoValeDia">Dia</label>
-            <select id="motoValeDia" class="select-input">
-              <option value="Quinta">Quinta-feira</option>
-              <option value="Sexta">Sexta-feira</option>
-              <option value="Sábado">Sábado</option>
-              <option value="Domingo">Domingo</option>
-              <option value="Segunda">Segunda-feira</option>
-              <option value="Terça">Terça-feira</option>
-              <option value="Quarta" selected>Quarta-feira</option>
-            </select>
-          </div>
-          <div class="field-group field-full">
-            <label for="motoValeValor">Valor a Descontar (R$)</label>
-            <div class="input-currency">
-              <span class="currency-prefix">R$</span>
-              <input type="text" inputmode="decimal" id="motoValeValor" placeholder="0,00" autocomplete="off" required />
-            </div>
-          </div>
-          <div class="field-group field-full">
-            <label for="motoValeMotivo">Motivo (opcional)</label>
-            <input type="text" id="motoValeMotivo" class="input-text" placeholder="Ex: Adiantamento, Gasolina, Consumo..." maxlength="100" />
-          </div>
-        </div>
-        <div class="modal-footer">
-          <div></div>
-          <div class="modal-footer-right">
-            <button type="button" class="btn btn-ghost" data-close-modal="modalMotoVale">Cancelar</button>
-            <button type="submit" class="btn btn-purple">Registrar Desconto</button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: GERENCIAR / ADICIONAR MOTOBOYS -->
-  <div id="modalGerenciarMotos" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalGerenciarMotosTitulo">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="modalGerenciarMotosTitulo">🛵 Gerenciar Motoboys</h3>
-        <button type="button" class="btn-close" data-close-modal="modalGerenciarMotos" aria-label="Fechar">✕</button>
-      </div>
-      <form id="formAdicionarMoto" novalidate style="margin-bottom: 16px;">
-        <div class="inputs-grid">
-          <div class="field-group">
-            <label for="inputNovoMotoNome">Nome / Apelido</label>
-            <input type="text" id="inputNovoMotoNome" class="input-text" placeholder="Ex: Thiago, Júnior..." maxlength="40" required />
-          </div>
-          <div class="field-group">
-            <label for="selectNovoMotoTipo">Tipo</label>
-            <select id="selectNovoMotoTipo" class="select-input">
-              <option value="Fixo">Fixo</option>
-              <option value="Avulso">Avulso / Substituto</option>
-            </select>
-          </div>
-        </div>
-        <div style="margin-top: 12px;">
-          <button type="submit" class="btn btn-primary" style="width: 100%;">➕ Adicionar à Grade</button>
-        </div>
-      </form>
-      <hr class="divider" />
-      <h4 style="font-size: 0.92rem; margin-bottom: 10px;">Motoboys Cadastrados</h4>
-      <div id="listaGerenciarMotos" class="moto-manage-list"></div>
-    </div>
-  </div>
-
-  <!-- MODAL: RECIBO WHATSAPP MOTOBOY -->
-  <div id="modalMotoZap" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalMotoZapTitulo">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="modalMotoZapTitulo">📲 Recibo para WhatsApp</h3>
-        <button type="button" class="btn-close" data-close-modal="modalMotoZap" aria-label="Fechar">✕</button>
-      </div>
-      <pre id="textoMotoZap" class="zap-preview-box"></pre>
-      <div class="modal-footer">
-        <a id="linkAbrirWhatsapp" href="#" target="_blank" rel="noopener" class="btn btn-outline">
-          💬 Abrir WhatsApp
-        </a>
-        <div class="modal-footer-right">
-          <button type="button" class="btn btn-ghost" data-close-modal="modalMotoZap">Fechar</button>
-          <button type="button" id="btnCopiarMotoZap" class="btn btn-primary">📋 Copiar Texto</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: CONFIGURAR PIN DE PRIVACIDADE -->
-  <div id="modalMotoPinConfig" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalMotoPinConfigTitulo">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="modalMotoPinConfigTitulo">🔑 Privacidade da Aba Motoboys</h3>
-        <button type="button" class="btn-close" data-close-modal="modalMotoPinConfig" aria-label="Fechar">✕</button>
-      </div>
-      <form id="formConfigMotoPin" novalidate>
-        <p class="text-muted small" style="margin-bottom: 14px;">
-          Proteja a aba de Motoboys com um PIN para que apenas você veja e feche os pagamentos nos aparelhos compartilhados.
-        </p>
-        <div class="field-group" style="margin-bottom: 12px;">
-          <label class="checkbox-inline">
-            <input type="checkbox" id="chkPinAtivoConfig" />
-            Exigir PIN para abrir a aba de Motoboys
-          </label>
-        </div>
-        <div class="field-group" style="margin-bottom: 14px;">
-          <label for="inputNovoPinConfig">PIN Numérico (4 a 8 dígitos)</label>
-          <input type="text" inputmode="numeric" id="inputNovoPinConfig" class="input-text" placeholder="Ex: 1234" maxlength="8" />
-        </div>
-        <div class="modal-footer">
-          <button type="button" id="btnTrancarAgora" class="btn btn-danger-outline">🔒 Trancar Agora</button>
-          <div class="modal-footer-right">
-            <button type="button" class="btn btn-ghost" data-close-modal="modalMotoPinConfig">Cancelar</button>
-            <button type="submit" class="btn btn-primary">Salvar PIN</button>
-          </div>
-        </div>
-      </form>
     </div>
   </div>
 

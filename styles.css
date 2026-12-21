@@ -66,7 +66,7 @@ body {
 
 /* Header */
 .app-header {
-  background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+  background: linear-gradient(135deg, #2d0a08 0%, #5a1712 100%);
   color: #ffffff;
   padding-top: 18px;
   box-shadow: var(--shadow-md);
@@ -91,10 +91,13 @@ body {
 }
 
 .brand-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
 }
 
 .brand h1 {
@@ -164,7 +167,7 @@ body {
 
 .tab-btn.active {
   background: var(--bg-page);
-  color: var(--primary);
+  color: #4a120e;
 }
 
 /* Main & Tab Panels */
@@ -1270,6 +1273,19 @@ main .btn-outline:hover {
 /* Print Styles */
 .print-only {
   display: none;
+}
+
+.print-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.print-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 @media print {
