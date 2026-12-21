@@ -979,6 +979,283 @@ main .btn-outline:hover {
   background: #065f46;
 }
 
+/* ==========================================
+   ABA MOTOBOYS (PRIVADA — QUINTA A QUARTA)
+   ========================================== */
+.btn-purple {
+  background: #7e22ce;
+  color: #ffffff;
+}
+
+.btn-purple:hover {
+  background: #6b21a8;
+}
+
+.pin-lock-card {
+  max-width: 440px;
+  margin: 24px auto;
+  text-align: center;
+  padding: 32px 24px;
+}
+
+.pin-lock-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+}
+
+.pin-form {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pin-input {
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  height: 48px;
+}
+
+.moto-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.moto-week-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.moto-week-badge {
+  background: var(--primary-soft);
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+}
+
+.moto-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.moto-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.moto-total-geral-badge {
+  background: #065f46;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+}
+
+.moto-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.moto-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.moto-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.moto-card-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.moto-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.moto-pill-aberto {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.moto-pill-pago {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.moto-pill-acumulado {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.moto-card-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+}
+
+.moto-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.moto-line-total {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-color);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.moto-line-total strong {
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.moto-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+}
+
+.moto-cell-edit {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.moto-cell-edit:hover {
+  background: var(--primary-soft) !important;
+}
+
+.moto-folga {
+  color: #94a3b8;
+  font-size: 0.82rem;
+}
+
+.moto-row-anterior {
+  background: #f0f9ff;
+  color: #0369a1;
+  font-weight: 700;
+}
+
+.moto-row-vales {
+  background: #faf5ff;
+  color: #7e22ce;
+  font-weight: 700;
+}
+
+.moto-vales-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.moto-vale-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: #faf5ff;
+}
+
+.moto-dia-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.moto-dia-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: #f8fafc;
+}
+
+.moto-dia-row .input-currency {
+  width: 155px;
+}
+
+.moto-manage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.moto-manage-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: #f8fafc;
+}
+
+.zap-preview-box {
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
 @keyframes slideIn {
   from {
     transform: translateY(12px);
